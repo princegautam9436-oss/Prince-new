@@ -1,3 +1,4 @@
+
 	all function is used for applying on full list ,even after using slicer
 
 	All Hotel Amount = CALCULATE(
@@ -166,7 +167,138 @@ x * [quantity]
 )
 
 
- 
+
+
+
+
+		Quarter = SWITCH(TRUE(),
+    MONTH(dim_date[date]) IN {9,10,11} ,"Q1",
+    MONTH(dim_date[date]) IN {12,1,2} ,"Q2",
+    MONTH(dim_date[date]) IN {3,4,5} ,"Q3",
+    "Q4"
+
+)
+
+
+		fs month = MONTH(DATE(YEAR(dim_date[date]),MONTH(dim_date[date]) + 4,1))
+
+
+		Quarter = "Q" & ROUNDUP(dim_date[fs month]/3,0) 
+
+
+
+		ytd_ytg = 
+    var maxsalesdate = MAX(fact_sales_monthly[date])
+    var fiscal_month = MONTH(DATE(YEAR(maxsalesdate),MONTH(maxsalesdate) + 4,1))
+    return IF(fiscal_month >= dim_date[fs month],"YTD","YTG")
+
+
+
+
+
+		yoy_rate = ('P&L'[P & L Values]/[previous_year] -1)*100
+
+
+
+		fiscal_year_desc = 
+var maxyear = MAX(fiscal_year[fiscal_year])
+
+return IF(fiscal_year[fiscal_year] < maxyear,fiscal_year[fiscal_year],maxyear & " Est")
+
+
+
+
+
+
+
+
+		
+	student = UNION(
+    ROW("id",1,"per",70.25),
+    ROW("id",2,"per",80.65)
+)
+
+
+
+
+	p&l column = 
+VAR x = ALLNOBLANKROW(fiscal_year[fiscal_year_desc])
+RETURN 
+UNION(x,
+ROW("column Header","LY"),
+ROW("column Header","YoY"),
+ROW("column Header","Yoy%")
+)
+    
+
+
+
+			p&l selected = 
+VAR x = SELECTEDVALUE(fiscal_year[fiscal_year_desc])
+RETURN x
+
+
+
+			p&l col val = MAX(fiscal_year[fiscal_year_desc]) 	
+
+
+
+
+
+			p&l col val = SWITCH(TRUE(), 
+    MAX('p&l column'[fiscal_year_desc]) = "yoy_rate",[yoy_rate]
+)
+
+
+
+
+
+
+			p&l col val = SWITCH(TRUE(), 
+    MAX('p&l column'[fiscal_year_desc]) = "yoy_rate",[yoy_rate],
+    MAX('p&l column'[fiscal_year_desc]) = "yoy",[yoy],
+    MAX('p&l column'[fiscal_year_desc]) = "LY",[previous_year]
+)
+
+
+
+ 		p&l col val = SWITCH(TRUE(), 
+    SELECTEDVALUE(fiscal_year[fiscal_year_desc]) = MAX('p&l column'[column Header]), [P & L Values],
+    MAX('p&l column'[column Header]) = "yoy_rate",[yoy_rate],
+    MAX('p&l column'[column Header]) = "yoy",[yoy],
+    MAX('p&l column'[column Header]) = "LY",[previous_year]
+) 
+
+
+
+
+
+			p&l values row = IF(HASONEVALUE('P&L'[Line Item]),SELECTEDVALUE('P&L'[Line Item]),"Net_Sales")
+
+
+	
+
+		P & L Values = var x =
+SWITCH(
+    TRUE(),
+    MAX('P&L'[Order])==1,'P&L'[gross_sales $]/1000000,
+    MAX('P&L'[Order])==2,'P&L'[pre_inv_deduction $]/1000000,
+    MAX('P&L'[Order])==3,'P&L'[net_inv_sales $]/1000000,
+    MAX('P&L'[Order])==4,'P&L'[post_discounts $]/1000000,
+    MAX('P&L'[Order])==5,'P&L'[post_other_disc $]/1000000,
+    MAX('P&L'[Order])==6,'P&L'[Total_Post_Discount $]/1000000,
+    MAX('P&L'[Order])==7,'P&L'[Net Sales $]/1000000,
+    MAX('P&L'[Order])==8,'P&L'[Manufacturing Cost $]/1000000,
+    MAX('P&L'[Order])==9,'P&L'[Freight Cost $]/1000000,
+    MAX('P&L'[Order])==10,'P&L'[Freight Other Cost $]/1000000,
+    MAX('P&L'[Order])==11,'P&L'[Total COGS $]/1000000,
+    MAX('P&L'[Order])==12,'P&L'[Gross Margin $]/1000000,
+    MAX('P&L'[Order])==13,'P&L'[Gross Margin %%],
+    MAX('P&L'[Order])==14,'P&L'[GM/Unit]
+)
+RETURN IF(HASONEVALUE('P&L'[Line Item]),x,[Net Sales $]/1000000)
+
+
 
 
 
