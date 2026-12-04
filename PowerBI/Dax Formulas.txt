@@ -302,6 +302,33 @@ RETURN IF(HASONEVALUE('P&L'[Line Item]),x,[Net Sales $]/1000000)
 
 
 
+		sales_qty = 
+    var x = MAX(max_sales_date[max_sales_date])
+
+RETURN CALCULATE(SUM(sales_cast[quantity]), x > sales_cast[date])
+
+fforcast qty = 
+    var x = MAX(max_sales_date[max_sales_date])
+
+RETURN CALCULATE(SUM(fact_forecast_monthly[quantity]),x >= fact_forecast_monthly[date])
+
+
+
+
+
+		Net Error = [forcast qty]-[sales_qty]
+
+	Net Error % = DIVIDE([Net Error],[forcast qty],0)
+
+
+
+
+
+
+
+
+
+
 
 
 
