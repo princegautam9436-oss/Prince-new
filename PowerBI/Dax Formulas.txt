@@ -323,6 +323,26 @@ RETURN CALCULATE(SUM(fact_forecast_monthly[quantity]),x >= fact_forecast_monthly
 
 
 
+		
+		
+		Forecast_Accuracy = 100 - [Net Error %]
+
+
+		absolute error = SUMX(DISTINCT(dim_date[Start of Month]),SUMX(DISTINCT(dim_product[product_code]),ABS([Net Error])))
+
+
+		absolute error % = IF(
+    [absolute error]<>BLANK(),
+    DIVIDE([absolute error],[forcast qty],0),"NA") 
+
+
+		Risk = IF([Net Error]>0,"stock_available","no_stock")
+
+
+
+			forecast accuracy ly = CALCULATE([Forecast_Accuracy],SAMEPERIODLASTYEAR(dim_date[date]))
+
+
 
 
 
