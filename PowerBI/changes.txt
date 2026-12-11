@@ -1,0 +1,13 @@
+finanace	new chart			
+		filter right align
+
+sales 		filter proper 
+		new chart
+
+
+market
+		filter
+		waterfall chart
+
+supply chain
+		filter
