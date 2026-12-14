@@ -344,6 +344,16 @@ RETURN CALCULATE(SUM(fact_forecast_monthly[quantity]),x >= fact_forecast_monthly
 
 
 
+			Market Share = DIVIDE(
+    SUM(market_share[sales]),
+    CALCULATE(SUM(market_share[sales]),REMOVEFILTERS(market_share[company])),0)
+
+
+
+
+
+
+
 
 
 
