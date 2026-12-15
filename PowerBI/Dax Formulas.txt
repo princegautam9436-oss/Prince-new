@@ -352,6 +352,12 @@ RETURN CALCULATE(SUM(fact_forecast_monthly[quantity]),x >= fact_forecast_monthly
 
 
 
+			RC CUST = DIVIDE([Net Sales $],CALCULATE([Net Sales $],REMOVEFILTERS(dim_customer[customer])),0)
+
+
+
+
+
 
 
 
