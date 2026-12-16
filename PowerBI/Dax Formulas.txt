@@ -357,6 +357,14 @@ RETURN CALCULATE(SUM(fact_forecast_monthly[quantity]),x >= fact_forecast_monthly
 
 
 
+			Report Refresh Date = FORMAT(MAX(last_refreshed[last_refreshed])," DD Mmm YYYY  HH:MM")
+
+
+
+			Last Date = "Sales data loaded until:" & FORMAT(MAX(max_sales_date[max_sales_date]),"Mmm YY")
+
+
+
 
 
 

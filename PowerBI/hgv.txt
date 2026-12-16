@@ -1,0 +1,9 @@
+(i) Photo સ્કેન કરીને JPG ફોર્મેટમાં અપલોડ કરવો. / Scan the photo and upload it in JPG format.
+
+(ii) Photo નું માપ 5 સે.મી. લંબાઇ અને 3.6 સે.મી. પહોળાઇનુ હોવુ જોઇએ. / Size of photo should be 5 cm. in length and 3.6 cm. width.
+
+(iii) Photo અને Signature ની Size 10 kb થી ઓછી અને 15 KB થી વધારે રાખવી નહિ. / The size of the photograph and signature should not be less than 10 KB and should not exceed 15 KB.
+
+(v) Signature માટે સફેદ કાગળ ઉપર કાળા/બ્લ્યુ કલરમાં સહી કરીને તેને સ્કેન કરીને JPG ફોર્મેટમાં અપલોડ કરો. / For signature, sign in black/blue color on white paper and scan it and upload it in JPG format.
+
+(vi) Signature નું માપ 2.5 સે.મી. લંબાઇ અને 7.5 સે.મી. પહોળાઇનુ હોવુ જોઇએ. / Size of Signature should be 2.5 cm. in length and 7.5 cm. width.
