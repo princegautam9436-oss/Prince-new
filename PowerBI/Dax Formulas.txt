@@ -366,6 +366,48 @@ RETURN CALCULATE(SUM(fact_forecast_monthly[quantity]),x >= fact_forecast_monthly
 
 
 
+			GM % BM = SWITCH(TRUE(),
+SELECTEDVALUE(BM[id])=1,[GM % LY],
+SELECTEDVALUE(BM[id])=2,[GM Target %])
+
+
+
+		NP % BM = SWITCH(TRUE(),
+    SELECTEDVALUE(BM[id])=1,[NP % LY],
+    SELECTEDVALUE(BM[id])=2,NsGmNPTarget[NP Target %])
+
+
+	NP BM $ = SWITCH(TRUE(),
+    SELECTEDVALUE(BM[id])=1,[Net Profit LY],
+    SELECTEDVALUE(BM[id])=2,[NP $ Target])
+
+
+
+
+
+	NS BM $ = SWITCH(TRUE(),
+    SELECTEDVALUE(BM[id])=1,[Net Sales LY$],
+    SELECTEDVALUE(BM[id])=2,[NS $ Target]
+)
+
+
+
+		Selected filter = ISFILTERED(dim_customer[customer])    -   shows true only when filter applied on customer
+
+		Selected filter = ISCROSSFILTERED(dim_customer[customer])  - shows true also when filter applied on region 	
+
+
+		ISFILTERED(dim_customer[customer]) || ISFILTERED(dim_market[region]) 
+
+
+
+
+			NS $ Target = var x = 
+    SUM(NsGmNPTarget[ns_target])
+    RETURN IF([Selected filter],BLANK(),x)
+
+		NP Target % = DIVIDE(NsGmNPTarget[NP $ Target],SUM(NsGmNPTarget[ns_target]),0)
+
 
 
 
