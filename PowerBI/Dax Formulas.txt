@@ -412,6 +412,15 @@ SELECTEDVALUE(BM[id])=2,[GM Target %])
 
 
 
+		Msg Data = IF([Net Sales $] = BLANK(),"No Data",[Net Sales $])
+		
+
+		Msg Data = IF([Selected filter] = TRUE(),"N/A data for this filter",BLANK())
+
+
+
+
+
 
 
 
