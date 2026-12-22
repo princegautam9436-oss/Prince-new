@@ -419,6 +419,15 @@ SELECTEDVALUE(BM[id])=2,[GM Target %])
 
 
 
+		GM Variance = [GM % BM] - [Gross Margin %%]
+
+
+		Gm variance range = GENERATESERIES(-0.3, -0.2, 0.01)
+
+		Gm filter = IF([GM Variance]<=SELECTEDVALUE('Gm variance range'[Gm variance range]),1, 0)
+
+
+
 
 
 
