@@ -426,6 +426,82 @@ SELECTEDVALUE(BM[id])=2,[GM Target %])
 
 		Gm filter = IF([GM Variance]<=SELECTEDVALUE('Gm variance range'[Gm variance range]),1, 0)
 
+		P & L Values LY = CALCULATE([P & L Values],SAMEPERIODLASTYEAR(dim_date[date]))
+
+
+	
+		P & L Target = var x =
+SWITCH(
+    TRUE(),
+    MAX('P&L'[Order])==7,NsGmNPTarget[NS $ Target]/1000000,
+    MAX('P&L'[Order])==12,NsGmNPTarget[GM $ Target]/1000000,
+    MAX('P&L'[Order])==13,NsGmNPTarget[GM Target %],
+    MAX('P&L'[Order])==16,NsGmNPTarget[NP $ Target]/1000000,
+    MAX('P&L'[Order])==17,NsGmNPTarget[NP Target %]
+)
+RETURN IF(HASONEVALUE('P&L'[Line Item]),x,NsGmNPTarget[NS $ Target]/1000000)
+
+
+
+
+				P & L BM = SWITCH(TRUE(),
+    SELECTEDVALUE(BM[id])=1,[P & L Values LY],
+    SELECTEDVALUE(BM[id])=2,[P & L Target])
+
+
+
+	p&l col val = SWITCH(TRUE(), 
+    SELECTEDVALUE(fiscal_year[fiscal_year_desc]) = MAX('p&l column'[column Header]), [P & L Values],
+    MAX('p&l column'[column Header]) = "chg_rate",[yoy_rate],
+    MAX('p&l column'[column Header]) = "chg",[yoy],
+    MAX('p&l column'[column Header]) = "BM",[P & L BM]
+)
+
+
+
+			yoy = [P & L Values]-[P & L BM]
+
+			yoy_rate = DIVIDE([yoy],[P & L BM],0)
+
+
+		p&l column = 
+VAR x = ALLNOBLANKROW(fiscal_year[fiscal_year_desc])
+RETURN 
+UNION(
+ROW("column Header","BM"),
+ROW("column Header","chg"),
+ROW("column Header","chg_rate"),x
+)
+
+
+			p&l col val = SWITCH(TRUE(), 
+    SELECTEDVALUE(fiscal_year[fiscal_year_desc]) = MAX('p&l column'[column Header]), [P & L Values],
+    MAX('p&l column'[column Header]) = "chg_rate",[yoy_rate],
+    MAX('p&l column'[column Header]) = "chg",[yoy],
+    MAX('p&l column'[column Header]) = "BM",[P & L BM]
+)
+
+
+
+			yoy = 
+ 
+ 
+ VAR x = [P & L Values]-[P & L BM]
+ RETURN IF(ISBLANK([P & L Values]) || ISBLANK([P & L BM]),BLANK(),x)
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
