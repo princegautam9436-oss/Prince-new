@@ -1,0 +1,18 @@
+
+
+
+			
+Tech stacks:
+1. SQL Server management studio - SSMS
+2. SSRS reports 
+3. SSIS - ETL packages 
+4. JIRA for defects/user stories
+5. UAT testing process
+6. Power BI 
+7. Harness - deployment
+
+
+	Macros and Vba
+
+
+	 API integration (REST, GraphQL) for Power BI and Tableau dashboards

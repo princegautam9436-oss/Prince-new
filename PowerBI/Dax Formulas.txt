@@ -493,7 +493,7 @@ ROW("column Header","chg_rate"),x
 
 
 
-		Gm filter = IF([GM Variance]<=SELECTEDVALUE('Gm variance range'[Gm variance range]),1, 0)
+		Gm filter = IF([GM Variance]<=SELECTEDVALUE('Gm variance range'[Gm variance range]),1, 0)	  
 
 
 
